@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Island Survival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --sand:#d9b878;
+        --sand-dark:#a9895c;
+        --sea-deep:#0e4f56;
+        --sea-mid:#1c7c80;
+        --sea-foam:#eaf6f0;
+        --wood-dark:#3e2712;
+        --wood-mid:#6b4423;
+        --wood-light:#8a6239;
+        --rope:#c9a06a;
+        --fire1:#ff6b35;
+        --fire2:#ffbe4a;
+        --carve-dark:#241407;
+        --carve-light:#f4e3bd;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+        font-family:'Special Elite', monospace;
+        background:#1a1410;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-height:100vh;
+    }
+
+    .menu{
+        width:min(96vw,1100px);
+        height:min(94vh,720px);
+        position:relative;
+        overflow:hidden;
+        border:6px solid var(--wood-dark);
+        border-radius:6px;
+        box-shadow:0 0 0 3px var(--rope), 0 20px 60px rgba(0,0,0,.6);
+        background:linear-gradient(180deg,
+            #24384a 0%,
+            #4d6b7a 22%,
+            #d98a56 46%,
+            #f6c874 62%,
+            #f6c874 63%,
+            var(--sea-mid) 63%,
+            var(--sea-deep) 100%);
+    }
+
+    /* ---------- SUN ---------- */
+    .sun{
+        position:absolute;
+        left:50%; top:30%;
+        width:150px; height:150px;
+        transform:translate(-50%,-50%);
+        border-radius:50%;
+        background:radial-gradient(circle at 40% 35%, #fff2c8, #ffb95c 55%, #ff8c42 100%);
+        box-shadow:0 0 70px 25px rgba(255,180,90,.55);
+        z-index:1;
+    }
+
+    /* ---------- CLOUDS ---------- */
+    .cloud{
+        position:absolute;
+        background:rgba(255,255,255,.55);
+        border-radius:50px;
+        filter:blur(1px);
+        z-index:1;
+    }
+    .cloud::before, .cloud::after{
+        content:"";
+        position:absolute;
+        background:inherit;
+        border-radius:50%;
+    }
+    .c1{ width:120px; height:34px; top:14%; left:-20%; animation:drift 55s linear infinite; }
+    .c1::before{ width:60px; height:60px; top:-28px; left:15px; }
+    .c1::after{ width:44px; height:44px; top:-18px; left:60px; }
+    .c2{ width:90px; height:26px; top:22%; left:-25%; opacity:.8; animation:drift 75s linear infinite; animation-delay:-20s; }
+    .c2::before{ width:46px; height:46px; top:-20px; left:10px; }
+    .c2::after{ width:34px; height:34px; top:-12px; left:44px; }
+    @keyframes drift{
+        from{ transform:translateX(0); }
+        to{ transform:translateX(140vw); }
+    }
+
+    /* ---------- BIRDS ---------- */
+    .bird{
+        position:absolute;
+        width:22px; height:10px;
+        z-index:2;
+        opacity:.75;
+    }
+    .bird::before, .bird::after{
+        content:"";
+        position:absolute;
+        width:12px; height:2px;
+        background:var(--carve-dark);
+        top:0;
+    }
+    .bird::before{ left:0; transform:rotate(25deg); }
+    .bird::after{ left:9px; transform:rotate(-25deg); }
+    .b1{ top:18%; left:-5%; animation:fly 30s linear infinite; }
+    .b2{ top:24%; left:-8%; animation:fly 30s linear infinite; animation-delay:-6s; }
+    @keyframes fly{
+        from{ transform:translateX(0) translateY(0); }
+        50%{ transform:translateX(60vw) translateY(-14px); }
+        to{ transform:translateX(120vw) translateY(0); }
+    }
+
+    /* ---------- SEA & WAVES ---------- */
+    .wave-layer{
+        position:absolute;
+        bottom:120px;
+        left:0;
+        width:200%;
+        height:70px;
+        z-index:2;
+    }
+    .wave-layer svg{ width:100%; height:100%; display:block; }
+    .wave-back{ animation:waveMove 14s linear infinite; opacity:.5; bottom:150px; }
+    .wave-front{ animation:waveMove 9s linear infinite reverse; bottom:118px; }
+    @keyframes waveMove{
+        from{ transform:translateX(0); }
+        to{ transform:translateX(-50%); }
+    }
+
+    /* ---------- BEACH ---------- */
+    .beach{
+        position:absolute;
+        left:0; right:0; bottom:0;
+        height:150px;
+        background:linear-gradient(180deg, var(--sand) 0%, var(--sand-dark) 100%);
+        clip-path:polygon(0% 35%, 6% 28%, 14% 38%, 24% 26%, 34% 36%, 46% 24%, 58% 34%,
+                           70% 22%, 82% 33%, 92% 24%, 100% 32%, 100% 100%, 0% 100%);
+        z-index:3;
+    }
+    .footprints{
+        position:absolute;
+        bottom:40px; left:8%;
+        width:60%; height:14px;
+        z-index:4;
+        opacity:.35;
+    }
+    .footprints span{
+        position:absolute;
+        width:7px; height:11px;
+        background:var(--wood-dark);
+        border-radius:50%;
+    }
+
+    /* ---------- PALM TREES ---------- */
+    .palm{
+        position:absolute;
+        bottom:78px;
+        z-index:5;
+        transform-origin:bottom center;
+        animation:sway 5s ease-in-out infinite;
+    }
+    .palm.left{ left:4%; }
+    .palm.left{ animation-delay:0s; }
+    .palm.right{ right:4%; transform:scaleX(-1); animation-delay:-2.4s; }
+    .trunk{
+        width:16px; height:130px;
+        margin:0 auto;
+        background:repeating-linear-gradient(90deg, var(--wood-mid) 0 3px, var(--wood-dark) 3px 6px);
+        border-radius:6px 6px 2px 2px;
+        transform:rotate(-6deg);
+        transform-origin:bottom center;
+    }
+    .fronds{ position:relative; top:-134px; left:50%; transform:translateX(-50%); }
+    .frond{
+        position:absolute;
+        width:80px; height:22px;
+        background:#2f6b3a;
+        border-radius:50% 50% 50% 0;
+        top:0; left:0;
+        transform-origin:right center;
+    }
+    .frond:nth-child(1){ transform:rotate(-10deg); background:#356e3f; }
+    .frond:nth-child(2){ transform:rotate(-45deg); background:#2f6b3a; }
+    .frond:nth-child(3){ transform:rotate(-80deg); background:#296234; }
+    .frond:nth-child(4){ transform:rotate(200deg) scaleX(-1); background:#356e3f; }
+    .frond:nth-child(5){ transform:rotate(235deg) scaleX(-1); background:#2f6b3a; }
+    @keyframes sway{
+        0%,100%{ transform:rotate(-2deg); }
+        50%{ transform:rotate(2deg); }
+    }
+    .palm.right .trunk, .palm.right .frond{ transform:scaleX(1); }
+
+    /* ---------- PLANE WRECK ---------- */
+    .wreck{
+        position:absolute;
+        bottom:82px; left:60%;
+        width:180px; height:70px;
+        z-index:5;
+        transform:rotate(-10deg);
+    }
+    .fuselage{
+        position:absolute;
+        width:150px; height:34px;
+        background:linear-gradient(180deg,#7d8790,#4d545c);
+        border-radius:40% 10% 10% 40%;
+        left:0; bottom:10px;
+    }
+    .tailfin{
+        position:absolute;
+        width:26px; height:44px;
+        background:#4d545c;
+        left:0; bottom:24px;
+        border-radius:0 60% 0 0;
+        transform:rotate(4deg);
+    }
+    .wing{
+        position:absolute;
+        width:70px; height:12px;
+        background:#5a6169;
+        left:45px; bottom:26px;
+        border-radius:4px;
+        transform:rotate(-18deg);
+    }
+    .window{
+        position:absolute; width:6px; height:6px; border-radius:50%;
+        background:#cfe7e9; bottom:26px;
+    }
+    .smoke{
+        position:absolute;
+        width:14px; height:14px;
+        border-radius:50%;
+        background:rgba(70,70,70,.55);
+        left:18px; bottom:44px;
+        animation:smokeRise 4s ease-in infinite;
+    }
+    .smoke:nth-child(6){ animation-delay:0s; }
+    .smoke:nth-child(7){ animation-delay:1.3s; left:22px; }
+    .smoke:nth-child(8){ animation-delay:2.6s; left:14px; }
+    @keyframes smokeRise{
+        0%{ transform:translate(0,0) scale(.6); opacity:.5; }
+        70%{ opacity:.35; }
+        100%{ transform:translate(10px,-70px) scale(2.2); opacity:0; }
+    }
+
+    /* ---------- CAMPFIRE ---------- */
+    .campfire{
+        position:absolute;
+        bottom:80px; left:26%;
+        width:70px; height:60px;
+        z-index:6;
+    }
+    .glow{
+        position:absolute;
+        width:160px; height:160px;
+        left:50%; bottom:0;
+        transform:translateX(-50%);
+        background:radial-gradient(circle, rgba(255,170,60,.45), rgba(255,170,60,0) 65%);
+        animation:flicker 2.4s ease-in-out infinite;
+        z-index:-1;
+    }
+    .logs{
+        position:absolute; bottom:0; left:10px;
+        width:50px; height:10px;
+        background:var(--wood-dark);
+        border-radius:3px;
+        transform:rotate(18deg);
+    }
+    .logs::after{
+        content:"";
+        position:absolute;
+        width:50px; height:10px;
+        background:var(--wood-dark);
+        border-radius:3px;
+        transform:rotate(-38deg);
+        top:0; left:0;
+    }
+    .flame{
+        position:absolute;
+        bottom:8px; left:22px;
+        width:22px; height:34px;
+        background:linear-gradient(180deg, var(--fire2), var(--fire1) 70%);
+        border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+        animation:flicker 1s ease-in-out infinite alternate;
+        filter:blur(.3px);
+    }
+    .flame.f2{
+        width:12px; height:20px; left:16px; bottom:8px;
+        opacity:.9; animation-delay:.2s;
+    }
+    .flame.f3{
+        width:12px; height:20px; left:32px; bottom:8px;
+        opacity:.9; animation-delay:.4s;
+    }
+    @keyframes flicker{
+        0%{ transform:scale(1) skewX(0deg); }
+        50%{ transform:scale(1.08,.94) skewX(2deg); }
+        100%{ transform:scale(.95,1.05) skewX(-2deg); }
+    }
+
+    /* ---------- EMBERS ---------- */
+    .ember{
+        position:absolute;
+        width:3px; height:3px;
+        border-radius:50%;
+        background:var(--fire2);
+        box-shadow:0 0 4px 1px var(--fire1);
+        z-index:7;
+        animation:emberFloat linear infinite;
+    }
+    @keyframes emberFloat{
+        0%{ transform:translate(0,0); opacity:1; }
+        100%{ transform:translate(var(--dx,10px), -160px); opacity:0; }
+    }
+
+    /* ---------- SIGNBOARD TITLE ---------- */
+    .signboard{
+        position:relative;
+        margin:34px auto 0;
+        width:min(90%,520px);
+        z-index:10;
+        animation:swing 6s ease-in-out infinite;
+        transform-origin:top center;
+    }
+    @keyframes swing{
+        0%,100%{ transform:rotate(-.6deg); }
+        50%{ transform:rotate(.6deg); }
+    }
+    .post{
+        position:absolute;
+        top:-14px;
+        width:12px; height:150px;
+        background:repeating-linear-gradient(90deg, var(--wood-mid) 0 3px, var(--wood-dark) 3px 6px);
+        border-radius:3px;
+    }
+    .post.p1{ left:-6px; }
+    .post.p2{ right:-6px; }
+    .rope-line{
+        position:absolute;
+        top:6px;
+        width:2px; height:24px;
+        background:var(--rope);
+    }
+    .rope-line.r1{ left:2px; transform:rotate(6deg); }
+    .rope-line.r2{ right:2px; transform:rotate(-6deg); }
+    .plank{
+        position:relative;
+        margin-top:28px;
+        padding:22px 20px 26px;
+        background:repeating-linear-gradient(90deg, var(--wood-light) 0 4px, var(--wood-mid) 4px 8px);
+        border:3px solid var(--wood-dark);
+        border-radius:4px;
+        box-shadow:inset 0 0 14px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.35);
+        text-align:center;
+    }
+    .plank::before, .plank::after{
+        content:"";
+        position:absolute;
+        width:9px; height:9px;
+        border-radius:50%;
+        background:#2b2b2b;
+        box-shadow:inset 0 0 2px #000, 0 0 0 2px #6b6b6b33;
+        top:8px;
+    }
+    .plank::before{ left:8px; }
+    .plank::after{ right:8px; }
+    .plank h1{
+        font-family:'Anton', sans-serif;
+        letter-spacing:4px;
+        font-size:clamp(28px,6vw,44px);
+        line-height:1.05;
+        color:var(--carve-dark);
+        text-shadow:0 1px 0 var(--carve-light), 0 -1px 1px rgba(0,0,0,.5);
+    }
+    .plank .sub{
+        margin-top:6px;
+        font-family:'Special Elite', monospace;
+        font-size:13px;
+        letter-spacing:3px;
+        color:var(--carve-light);
+        opacity:.8;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .botoes{
+        position:relative;
+        width:min(80%,320px);
+        margin:26px auto 0;
+        z-index:10;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+    }
+    .botoes button{
+        position:relative;
+        font-family:'Special Elite', monospace;
+        font-size:16px;
+        letter-spacing:1px;
+        color:var(--carve-light);
+        text-align:left;
+        padding:13px 18px;
+        border:2px solid var(--wood-dark);
+        border-radius:4px;
+        background:repeating-linear-gradient(90deg, var(--wood-mid) 0 4px, #5a3a1f 4px 8px);
+        box-shadow:inset 0 0 10px rgba(0,0,0,.4), 0 4px 6px rgba(0,0,0,.35);
+        cursor:pointer;
+        transition:transform .15s ease, filter .15s ease;
+    }
+    .botoes button::before, .botoes button::after{
+        content:"";
+        position:absolute;
+        top:50%; transform:translateY(-50%);
+        width:8px; height:8px;
+        border-radius:50%;
+        background:var(--rope);
+        box-shadow:inset 0 0 2px #000;
+    }
+    .botoes button::before{ left:8px; }
+    .botoes button::after{ right:8px; }
+    .botoes button:hover{
+        filter:brightness(1.18);
+        transform:translateX(4px) rotate(-.3deg);
+    }
+    .botoes button:active{ transform:translateX(2px) scale(.98); }
+    .icon{ margin-right:10px; }
+
+    /* ---------- VERSION STAMP ---------- */
+    .versao{
+        position:absolute;
+        bottom:14px; left:16px;
+        z-index:12;
+        font-size:11px;
+        letter-spacing:2px;
+        color:var(--carve-light);
+        border:1px solid var(--carve-light);
+        padding:3px 8px;
+        border-radius:3px;
+        opacity:.55;
+        transform:rotate(-4deg);
+    }
+
+    @media (max-width:560px){
+        .wreck{ display:none; }
+        .plank h1{ letter-spacing:2px; }
+    }
+</style>
+</head>
+<body>
+
+<main class="menu" id="menu">
+
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="bird b1"></div>
+    <div class="bird b2"></div>
+
+    <div class="wave-layer wave-back">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+            <path d="M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 V40 H0 Z" fill="#1c7c80"/>
+        </svg>
+    </div>
+    <div class="wave-layer wave-front">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+            <path d="M0 22 Q 20 8 40 22 T 80 22 T 120 22 T 160 22 T 200 22 T 240 22 T 280 22 T 320 22 T 360 22 T 400 22 V40 H0 Z" fill="#eaf6f0" opacity="0.75"/>
+        </svg>
+    </div>
+
+    <div class="beach"></div>
+    <div class="footprints" id="footprints"></div>
+
+    <div class="palm left">
+        <div class="trunk"></div>
+        <div class="fronds">
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+        </div>
+    </div>
+
+    <div class="palm right">
+        <div class="trunk"></div>
+        <div class="fronds">
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+            <div class="frond"></div>
+        </div>
+    </div>
+
+    <div class="wreck">
+        <div class="tailfin"></div>
+        <div class="fuselage"></div>
+        <div class="wing"></div>
+        <div class="window" style="left:30px;"></div>
+        <div class="window" style="left:46px;"></div>
+        <div class="window" style="left:62px;"></div>
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+    </div>
+
+    <div class="campfire">
+        <div class="glow"></div>
+        <div class="logs"></div>
+        <div class="flame f2"></div>
+        <div class="flame"></div>
+        <div class="flame f3"></div>
+    </div>
+
+    <div id="embers"></div>
+
+    <div class="signboard">
+        <div class="post p1"></div>
+        <div class="post p2"></div>
+        <div class="rope-line r1"></div>
+        <div class="rope-line r2"></div>
+        <div class="plank">
+            <h1>ISLAND<br>SURVIVAL</h1>
+            <div class="sub">SOBREVIVA. CONSTRUA. RESISTA.</div>
+        </div>
+    </div>
+
+    <div class="botoes">
+        <button onclick="novoJogo()"><span class="icon">▶</span>NOVO JOGO</button>
+        <button onclick="carregar()"><span class="icon">▣</span>CARREGAR</button>
+        <button onclick="configuracoes()"><span class="icon">⚙</span>CONFIGURAÇÕES</button>
+        <button onclick="sair()"><span class="icon">↪</span>SAIR</button>
+    </div>
+
+    <p class="versao">VER. 1.0</p>
+
+</main>
+
+<script>
+function novoJogo() { window.location.href = "hud.html"; }
+function carregar() { alert("Não existe nenhum jogo salvo."); }
+function configuracoes() { alert("Abrindo configurações..."); }
+function sair() { alert("Obrigado por jogar Island Survival!"); }
+
+const footprintsEl = document.getElementById('footprints');
+for (let i = 0; i < 6; i++) {
+    const dot = document.createElement('span');
+    dot.style.left = (i * 18) + 'px';
+    dot.style.bottom = (i % 2 === 0 ? '0px' : '8px');
+    footprintsEl.appendChild(dot);
+}
+
+const embersContainer = document.getElementById('embers');
+const emberOriginX = 26.5, emberOriginYFromBottom = 80;
+for (let i = 0; i < 14; i++) {
+    const ember = document.createElement('div');
+    ember.className = 'ember';
+    const startLeft = (emberOriginX + (Math.random() * 10 - 5));
+    ember.style.left = startLeft + '%';
+    ember.style.bottom = (emberOriginYFromBottom + Math.random() * 10) + 'px';
+    ember.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+    ember.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    ember.style.animationDelay = (Math.random() * 3) + 's';
+    embersContainer.appendChild(ember);
+}
+</script>
+
+</body>
+</html>

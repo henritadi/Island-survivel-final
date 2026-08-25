@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Survival - Combate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="combate.css">
+</head>
+
+<body>
+
+    <div class="combate">
+
+        <!-- Inimigo -->
+        <div class="inimigo">
+
+            <h1>INFECTADO</h1>
+
+            <div class="criatura">
+                👹
+            </div>
+
+            <div class="vida-inimigo">
+                <span>❤️ Vida</span>
+
+                <div class="barra">
+                    <div id="vidaInimigo"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mensagem -->
+        <div class="mensagem" id="mensagem">
+            O infectado está se aproximando!
+        </div>
+
+        <!-- Jogador -->
+        <div class="jogador">
+
+            <h2>SOBREVIVENTE</h2>
+
+            <div class="vida-jogador">
+                ❤️ Vida: <span id="vidaJogador">100</span>
+            </div>
+
+        </div>
+
+        <!-- Ações -->
+        <div class="acoes">
+
+            <button onclick="atacar()">
+                ⚔️ ATACAR
+            </button>
+
+            <button onclick="defender()">
+                🛡️ DEFENDER
+            </button>
+
+            <button onclick="esquivar()">
+                ↔️ ESQUIVAR
+            </button>
+
+            <button onclick="fugir()">
+                🏃 FUGIR
+            </button>
+
+        </div>
+
+        <!-- Voltar -->
+        <button class="voltar" onclick="voltar()">
+            ← VOLTAR
+        </button>
+
+    </div>
+
+    <script src="combate.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Survival - Inventário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="inventario.css">
+</head>
+
+<body>
+
+    <div class="inventario">
+
+        <h1>🎒 INVENTÁRIO</h1>
+
+        <div class="conteudo">
+
+            <!-- Lista de itens -->
+            <div class="itens">
+
+                <button onclick="selecionarItem('Machado', 'Uma ferramenta usada para cortar árvores.', '🪓')">
+                    <span>🪓</span>
+                    <strong>Machado</strong>
+                    <small>x1</small>
+                </button>
+
+                <button onclick="selecionarItem('Lança', 'Uma arma simples para defesa e caça.', '🔱')">
+                    <span>🔱</span>
+                    <strong>Lança</strong>
+                    <small>x1</small>
+                </button>
+
+                <button onclick="selecionarItem('Comida', 'Ajuda a recuperar a fome.', '🍖')">
+                    <span>🍖</span>
+                    <strong>Comida</strong>
+                    <small>x5</small>
+                </button>
+
+                <button onclick="selecionarItem('Água', 'Ajuda a recuperar a sede.', '💧')">
+                    <span>💧</span>
+                    <strong>Água</strong>
+                    <small>x3</small>
+                </button>
+
+                <button onclick="selecionarItem('Madeira', 'Material utilizado para construção.', '🪵')">
+                    <span>🪵</span>
+                    <strong>Madeira</strong>
+                    <small>x12</small>
+                </button>
+
+                <button onclick="selecionarItem('Pedra', 'Material encontrado pela ilha.', '🪨')">
+                    <span>🪨</span>
+                    <strong>Pedra</strong>
+                    <small>x8</small>
+                </button>
+
+            </div>
+
+            <!-- Informações do item -->
+            <div class="informacoes">
+
+                <div id="iconeItem">🎒</div>
+
+                <h2 id="nomeItem">Selecione um item</h2>
+
+                <p id="descricao">
+                    Clique em algum item para ver suas informações.
+                </p>
+
+                <button class="equipar" onclick="equiparItem()">
+                    EQUIPAR
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Ações -->
+        <div class="acoes-rodape">
+            <button class="voltar" onclick="voltar()">
+                ← VOLTAR
+            </button>
+
+            <button class="ir-combate" onclick="irParaCombate()">
+                ⚔️ IR PARA COMBATE
+            </button>
+        </div>
+
+    </div>
+
+    <script src="inventario.js"></script>
+
+</body>
+</html>

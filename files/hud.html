@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island Survival - Gameplay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="hud.css">
+</head>
+
+<body>
+
+    <div class="jogo">
+
+        <!-- Informações do jogador -->
+        <div class="status">
+
+            <div class="barra">
+                <span>❤️ Vida</span>
+                <div class="barra-fundo">
+                    <div class="vida"></div>
+                </div>
+            </div>
+
+            <div class="barra">
+                <span>🍖 Fome</span>
+                <div class="barra-fundo">
+                    <div class="fome"></div>
+                </div>
+            </div>
+
+            <div class="barra">
+                <span>💧 Sede</span>
+                <div class="barra-fundo">
+                    <div class="sede"></div>
+                </div>
+            </div>
+
+            <div class="barra">
+                <span>⚡ Energia</span>
+                <div class="barra-fundo">
+                    <div class="energia"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Nome do jogador -->
+        <div class="nome">
+            SOBREVIVENTE
+        </div>
+
+        <!-- Minimapa -->
+        <div class="minimapa">
+            <h3>MAPA</h3>
+
+            <div class="mapa">
+                <div class="jogador">●</div>
+                <div class="ponto ponto1">●</div>
+                <div class="ponto ponto2">●</div>
+                <div class="ponto ponto3">●</div>
+            </div>
+        </div>
+
+        <!-- Mensagem -->
+        <div class="mensagem" id="mensagem">
+            Explore a ilha e encontre recursos.
+        </div>
+
+        <!-- Barra de atalhos -->
+        <div class="atalhos">
+
+            <button onclick="selecionarItem(1)">
+                <span>1</span>
+                🪓
+                <small>Machado</small>
+            </button>
+
+            <button onclick="selecionarItem(2)">
+                <span>2</span>
+                🔪
+                <small>Lança</small>
+            </button>
+
+            <button onclick="selecionarItem(3)">
+                <span>3</span>
+                🍖
+                <small>Comida</small>
+            </button>
+
+            <button onclick="selecionarItem(4)">
+                <span>4</span>
+                💧
+                <small>Água</small>
+            </button>
+
+            <button onclick="abrirInventario()">
+                🎒
+                <small>Inventário</small>
+            </button>
+
+        </div>
+
+        <!-- Mira -->
+        <div class="mira">
+            +
+        </div>
+
+    </div>
+
+    <script src="hud.js"></script>
+
+</body>
+</html>

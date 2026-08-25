@@ -1,0 +1,250 @@
+:root{
+    --sand:#d9b878;
+    --sand-dark:#a9895c;
+    --wood-dark:#3e2712;
+    --wood-mid:#6b4423;
+    --wood-light:#8a6239;
+    --rope:#c9a06a;
+    --carve-dark:#241407;
+    --carve-light:#f4e3bd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Special Elite', monospace;
+    background: #10201a;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.inventario {
+    width: 900px;
+    min-height: 600px;
+
+    padding: 34px;
+
+    background: linear-gradient(180deg, var(--sand) 0%, var(--sand-dark) 100%);
+
+    border: 5px solid var(--wood-dark);
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px var(--rope), 0 20px 50px rgba(0,0,0,.55);
+}
+
+h1 {
+    text-align: center;
+
+    color: var(--carve-dark);
+    font-family: 'Anton', sans-serif;
+
+    margin-bottom: 28px;
+
+    letter-spacing: 4px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.25);
+}
+
+.conteudo {
+    display: flex;
+    gap: 30px;
+}
+
+/* ITENS */
+
+.itens {
+    width: 55%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+    align-content: start;
+}
+
+.itens button {
+    height: 100px;
+
+    background: repeating-linear-gradient(90deg, var(--wood-mid) 0 4px, var(--wood-dark) 4px 8px);
+
+    border: 2px solid var(--carve-dark);
+    border-radius: 6px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,.4), 0 4px 8px rgba(0,0,0,.3);
+
+    color: var(--carve-light);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+
+    padding: 10px;
+
+    position: relative;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.itens button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.itens button:active {
+    transform: translateY(0) scale(.98);
+}
+
+.itens button span {
+    font-size: 38px;
+    margin-right: 12px;
+}
+
+.itens button strong {
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+.itens button small {
+    position: absolute;
+
+    right: 10px;
+    bottom: 8px;
+
+    font-size: 13px;
+    color: var(--sand);
+}
+
+/* INFORMAÇÕES */
+
+.informacoes {
+    width: 45%;
+
+    background: var(--carve-light);
+
+    border: 3px solid var(--wood-dark);
+    border-radius: 6px;
+    box-shadow: inset 0 0 14px rgba(0,0,0,.15);
+
+    padding: 25px;
+
+    text-align: center;
+
+    min-height: 330px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#iconeItem {
+    font-size: 68px;
+
+    margin-bottom: 14px;
+}
+
+.informacoes h2 {
+    color: var(--carve-dark);
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+
+    margin-bottom: 14px;
+}
+
+.informacoes p {
+    color: #4b402f;
+
+    min-height: 70px;
+
+    line-height: 1.5;
+}
+
+.equipar {
+    margin-top: 25px;
+
+    width: 190px;
+    height: 46px;
+
+    background: linear-gradient(180deg, #4f894c, #3e6b3c);
+
+    color: white;
+
+    border: 2px solid #263e25;
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    transition: filter .15s ease;
+}
+
+.equipar:hover {
+    filter: brightness(1.12);
+}
+
+/* RODAPÉ / AÇÕES */
+
+.acoes-rodape {
+    margin-top: 30px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.voltar,
+.ir-combate {
+    padding: 12px 24px;
+
+    color: var(--carve-light);
+
+    border: 2px solid var(--carve-dark);
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-family: 'Special Elite', monospace;
+    letter-spacing: .5px;
+    transition: filter .15s ease, transform .15s ease;
+}
+
+.voltar {
+    background: repeating-linear-gradient(90deg, var(--wood-mid) 0 4px, var(--wood-dark) 4px 8px);
+}
+
+.ir-combate {
+    background: repeating-linear-gradient(90deg, #8a2f2f 0 4px, #5c1e1e 4px 8px);
+}
+
+.voltar:hover,
+.ir-combate:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+
+    .inventario {
+        width: 95%;
+    }
+
+    .conteudo {
+        flex-direction: column;
+    }
+
+    .itens,
+    .informacoes {
+        width: 100%;
+    }
+
+    .acoes-rodape {
+        flex-direction: column;
+    }
+
+}

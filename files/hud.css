@@ -1,0 +1,298 @@
+:root{
+    --sand:#d9b878;
+    --sand-dark:#a9895c;
+    --sea-deep:#0e4f56;
+    --sea-mid:#1c7c80;
+    --wood-dark:#3e2712;
+    --wood-mid:#6b4423;
+    --wood-light:#8a6239;
+    --rope:#c9a06a;
+    --carve-dark:#241407;
+    --carve-light:#f4e3bd;
+    --hp:#c93434;
+    --food:#d58a32;
+    --water:#318ac4;
+    --energy:#d4c33b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Special Elite', monospace;
+    background: #10201a;
+}
+
+.jogo {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(rgba(15, 40, 25, 0.35), rgba(8, 20, 12, 0.65)),
+        radial-gradient(circle at 50% 0%, #2a4a35 0%, #16281c 60%, #0d1811 100%);
+}
+
+/* PAINEL BASE (madeira entalhada) */
+
+.status,
+.minimapa,
+.mensagem {
+    background:
+        repeating-linear-gradient(90deg, var(--wood-mid) 0 4px, var(--wood-dark) 4px 8px);
+    border: 2px solid var(--carve-dark);
+    border-radius: 8px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,.45), 0 6px 14px rgba(0,0,0,.4);
+    color: var(--carve-light);
+}
+
+/* STATUS */
+
+.status {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 230px;
+    padding: 16px;
+}
+
+.barra {
+    margin-bottom: 12px;
+}
+
+.barra span {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.barra-fundo {
+    width: 100%;
+    height: 12px;
+    margin-top: 5px;
+    background: #1c1108;
+    border: 1px solid var(--carve-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 0 4px #000;
+}
+
+.vida {
+    width: 90%;
+    height: 100%;
+    background: linear-gradient(180deg, #e15b5b, var(--hp));
+}
+
+.fome {
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(180deg, #f0aa5c, var(--food));
+}
+
+.sede {
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(180deg, #5db3e6, var(--water));
+}
+
+.energia {
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(180deg, #ecdd6a, var(--energy));
+}
+
+/* NOME */
+
+.nome {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 9px 24px;
+
+    color: var(--carve-light);
+    background:
+        repeating-linear-gradient(90deg, var(--wood-mid) 0 4px, var(--wood-dark) 4px 8px);
+
+    border: 2px solid var(--carve-dark);
+    border-radius: 8px;
+
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 3px;
+    font-size: 15px;
+    box-shadow: 0 6px 14px rgba(0,0,0,.4);
+}
+
+/* MINIMAPA */
+
+.minimapa {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 190px;
+    padding: 12px;
+}
+
+.minimapa h3 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 2px;
+    font-size: 14px;
+    color: var(--sand);
+}
+
+.mapa {
+    position: relative;
+
+    width: 100%;
+    height: 130px;
+
+    background: #3c5c38;
+
+    border: 2px solid var(--carve-dark);
+    border-radius: 5px;
+
+    box-shadow: inset 0 0 10px rgba(0,0,0,.5);
+
+    overflow: hidden;
+}
+
+.jogador {
+    position: absolute;
+
+    top: 60px;
+    left: 80px;
+
+    color: var(--sand);
+    font-size: 20px;
+    text-shadow: 0 0 4px #000;
+}
+
+.ponto {
+    position: absolute;
+    color: #e05a5a;
+}
+
+.ponto1 {
+    top: 20px;
+    left: 30px;
+}
+
+.ponto2 {
+    top: 90px;
+    left: 120px;
+}
+
+.ponto3 {
+    top: 45px;
+    left: 140px;
+}
+
+/* MENSAGEM */
+
+.mensagem {
+    position: absolute;
+
+    top: 155px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 10px 22px;
+
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+/* MIRA */
+
+.mira {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: var(--carve-light);
+
+    font-size: 30px;
+
+    text-shadow: 0 0 6px #000;
+}
+
+/* ATALHOS */
+
+.atalhos {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 10px;
+
+    padding: 12px;
+}
+
+.atalhos button {
+    position: relative;
+
+    width: 72px;
+    height: 78px;
+
+    background: linear-gradient(180deg, var(--sand), var(--sand-dark));
+
+    border: 2px solid var(--carve-dark);
+    border-radius: 6px;
+
+    font-size: 24px;
+    color: var(--carve-dark);
+
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.atalhos button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-3px);
+}
+
+.atalhos button:active {
+    transform: translateY(0) scale(.96);
+}
+
+.atalhos button.selecionado {
+    border: 2px solid var(--carve-light);
+    box-shadow: 0 0 0 2px var(--wood-dark), 0 0 12px rgba(255, 220, 150, .6);
+}
+
+.atalhos span {
+    position: absolute;
+
+    top: 3px;
+    left: 6px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.atalhos small {
+    display: block;
+    font-size: 8px;
+    font-family: 'Special Elite', monospace;
+}
+
+@media (max-width: 700px) {
+    .status { width: 190px; }
+    .minimapa { width: 150px; }
+    .atalhos button { width: 58px; height: 66px; font-size: 19px; }
+}
